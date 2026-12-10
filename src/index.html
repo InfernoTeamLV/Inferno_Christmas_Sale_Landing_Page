@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Christmas at Inferno. A $100 Inferno gift card for $50. Explore the Under the tree gift-card offer."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#f8f2e0" />
+    <title>Under the tree. | Inferno Hot Pilates</title>
+    <link
+      rel="icon"
+      type="image/webp"
+      href="./assets/inferno-logo-transparent.a3c0e5ae4e.webp"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./checkout.css" />
+  </head>
+  <body>
+    <main class="hero" aria-labelledby="headline">
+      <a
+        class="brand"
+        href="https://infernopilates.com/"
+        aria-label="Inferno Hot Pilates home"
+      >
+        <img
+          src="./assets/inferno-logo-transparent.a3c0e5ae4e.webp"
+          width="96"
+          height="96"
+          alt=""
+        />
+      </a>
+      <div class="hero-copy">
+        <p class="eyebrow">Christmas at Inferno</p>
+        <h1 id="headline">
+          Under<br /><em>the tree<span class="accent-mark">.</span></em>
+        </h1>
+        <p class="offer">
+          A <strong>$100</strong> Inferno gift card for <strong>$50.</strong>
+        </p>
+        <button
+          class="buy"
+          type="button"
+          commandfor="checkout"
+          command="show-modal"
+          aria-haspopup="dialog"
+          aria-controls="checkout"
+        >
+          BUY NOW
+        </button>
+        <noscript
+          ><p class="no-script">
+            Checkout is a preview. Payments are inactive.
+          </p></noscript
+        >
+      </div>
+      <div class="art">
+        <picture>
+          <source
+            id="gift-motion"
+            type="image/gif"
+            media="not all"
+            srcset="./assets/inferno-gift-animated.c9b3ff604d.gif"
+          />
+          <img
+            src="./assets/inferno-gift-poster.0727818d8e.webp"
+            width="414"
+            height="414"
+            alt="A forest-green wrapped gift with a matching red bow and ribbon bands, an evergreen sprig, and a tag reading From Inferno."
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <button
+          class="motion-toggle"
+          type="button"
+          aria-label="Pause animation"
+          title="Pause animation"
+          data-paused="false"
+          hidden
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path class="motion-play" d="M8 5v14l11-7z" />
+            <g class="motion-pause">
+              <rect x="6" y="5" width="4" height="14" />
+              <rect x="14" y="5" width="4" height="14" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </main>
+    <dialog
+      id="checkout"
+      aria-label="Gift card checkout"
+      aria-describedby="checkout-note"
+    >
+      <form method="dialog" class="checkout-actions">
+        <button
+          class="close"
+          aria-label="Close checkout"
+          title="Close checkout"
+          autofocus
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="m6 6 12 12M18 6 6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </form>
+      <p id="checkout-note" role="status" aria-atomic="true">
+        Mindbody checkout requires JavaScript. Please enable it and try again.
+      </p>
+      <div id="mindbody-checkout-mount" hidden></div>
+    </dialog>
+    <script src="./mindbody-checkout.js" defer></script>
+    <script src="./checkout-preview.js" defer></script>
+    <script src="./gift-animation.js" defer></script>
+  </body>
+</html>

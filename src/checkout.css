@@ -1,0 +1,123 @@
+/* Checkout-only sizing; the landing page's established styles are unchanged. */
+html:has(#checkout[data-mindbody][open]) {
+  overflow: hidden;
+}
+
+dialog[data-mindbody] {
+  --checkout-gutter: 16px;
+  width: min(68rem, calc(100% - 2 * var(--checkout-gutter)));
+  max-width: calc(100% - 2 * var(--checkout-gutter));
+  max-height: calc(100vh - 2 * var(--checkout-gutter));
+  max-height: calc(
+    100dvh - 2 * var(--checkout-gutter) - env(safe-area-inset-top) -
+      env(safe-area-inset-bottom)
+  );
+  /* Let the official embed determine its height; scroll only when it outgrows
+     the viewport. Preserve Mindbody's own frame resizing. */
+  margin: auto;
+  padding: 0 12px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 52px 12px;
+}
+#checkout .checkout-actions {
+  margin: 0 0 0.75rem;
+  text-align: right;
+}
+
+#checkout[data-mindbody] .checkout-actions {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 44px;
+  margin: 0;
+  /* Keep closing independent of scrolling content and clear of vendor controls. */
+  background: var(--dialog-surface);
+}
+#checkout .close {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 10px;
+  background: transparent;
+  color: var(--accent);
+  pointer-events: auto;
+}
+#checkout .close:hover {
+  background: transparent;
+}
+#mindbody-checkout-mount {
+  min-width: 0;
+}
+#mindbody-checkout-mount iframe {
+  display: block;
+  /* Mindbody writes a 150px inline minimum. Reserve room for its own details
+     panel without replacing its content-driven height or checkout behavior. */
+  min-height: min(
+    34rem,
+    calc(
+      100dvh - 2 * var(--checkout-gutter) - 64px - env(safe-area-inset-top) -
+        env(safe-area-inset-bottom)
+    )
+  ) !important;
+}
+
+#checkout[data-loading] {
+  min-height: min(32rem, calc(100dvh - 2 * var(--checkout-gutter)));
+  overflow: hidden;
+}
+#checkout[data-loading] #checkout-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+#checkout[data-loading] #checkout-note::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border: 3px solid #d9c9be;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: checkout-spin 0.8s linear infinite;
+}
+#checkout[data-loading] #mindbody-checkout-mount {
+  /* Keep a real layout width for Mindbody while replacing its loader with ours. */
+  position: absolute;
+  inset: 44px 12px 12px;
+  visibility: hidden;
+}
+@keyframes checkout-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #checkout[data-loading] #checkout-note::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 650px) {
+  dialog[data-mindbody] {
+    --checkout-gutter: 8px;
+    /* Preserve room for Mindbody's 250px minimum frame, including enlarged text. */
+    padding-inline: 0;
+    padding-bottom: 0;
+    scroll-padding-bottom: 0;
+  }
+  #checkout[data-loading] #mindbody-checkout-mount {
+    inset: 44px 0 0;
+  }
+}

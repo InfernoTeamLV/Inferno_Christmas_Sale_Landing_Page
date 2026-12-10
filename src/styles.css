@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light;
+  --cream: #f8f2e0;
+  --dialog-surface: #f6f1e4;
+  --ink: #1e493b;
+  --forest: #194532;
+  --button: #174b39;
+  --accent: #a73338;
+  --accent-bright: #ee4e48;
+  --shadow: #ad9a72;
+  --gutter: clamp(1.25rem, 4.8vw, 6.5rem);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+:where(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.brand {
+  grid-area: logo;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 1.25rem 0 0.65rem var(--gutter);
+}
+.brand img {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+}
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "logo art" "copy art";
+  background: linear-gradient(to right, var(--cream) 66%, var(--forest) 66%);
+}
+.hero-copy {
+  grid-area: copy;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(2rem, 6vh, 5rem) clamp(1.75rem, 3.5vw, 4rem) clamp(2rem, 6vh, 5rem)
+    var(--gutter);
+}
+.eyebrow {
+  margin: 0 0 clamp(1rem, 2.3vh, 1.75rem);
+  color: var(--accent);
+  font-size: clamp(0.78rem, 1.05vw, 0.94rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font:
+    400 clamp(4rem, 7.7vw, 9rem)/0.92 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.077em;
+}
+h1 em {
+  font-weight: 400;
+  font-size: 0.96em;
+  letter-spacing: -0.06em;
+}
+.accent-mark {
+  color: var(--accent);
+}
+.offer {
+  margin: clamp(1.25rem, 2.6vh, 2rem) 0 clamp(1.25rem, 3.2vh, 2.25rem);
+  max-width: 24em;
+  font:
+    400 clamp(1.23rem, 2.05vw, 2.1rem)/1.28 Georgia,
+    "Times New Roman",
+    serif;
+  text-wrap: balance;
+}
+.offer strong {
+  white-space: nowrap;
+}
+.buy,
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  border: 0;
+  border-radius: 2px;
+  padding: 0.85rem 1.35rem;
+  font:
+    700 1rem/1.22 Arial,
+    Helvetica,
+    sans-serif;
+  background: var(--button);
+  color: #fff6e5;
+}
+.buy:hover,
+.close:hover {
+  background: #103c2c;
+}
+.buy {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.art {
+  grid-area: art;
+  position: relative;
+  min-height: 18rem;
+  margin: clamp(2rem, 7vh, 6rem) var(--gutter) clamp(2.25rem, 8vh, 6.5rem) 0;
+  box-shadow: 0.55rem 0.55rem 0 var(--shadow);
+}
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.motion-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  max-width: calc(100% - 1.5rem);
+  border: 0;
+  padding: 10px;
+  background: transparent;
+  color: var(--accent-bright);
+  filter: drop-shadow(0 1px 2px #000);
+}
+.motion-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+.motion-toggle svg {
+  display: block;
+  fill: currentColor;
+  stroke: var(--cream);
+  stroke-width: 0.8;
+  paint-order: stroke fill;
+}
+.motion-play,
+.motion-toggle[data-paused="true"] .motion-pause {
+  display: none;
+}
+.motion-toggle[data-paused="true"] .motion-play {
+  display: inline;
+}
+.motion-toggle:focus-visible {
+  outline-color: var(--cream);
+}
+dialog {
+  width: min(28rem, calc(100% - 2.5rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid #b9bd9f;
+  border-top: 2px solid var(--accent);
+  background: var(--dialog-surface);
+  color: var(--ink);
+  box-shadow: 0 1rem 4rem #10231940;
+}
+dialog::backdrop {
+  background: rgb(15 38 27 / 0.65);
+}
+dialog h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font:
+    400 2.1rem/1.08 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.045em;
+}
+dialog p {
+  margin: 0.9rem 0 1.35rem;
+  line-height: 1.55;
+}
+.no-script {
+  max-width: 24rem;
+  line-height: 1.5;
+}
+@media (forced-colors: active) {
+  .buy,
+  .close {
+    border: 1px solid ButtonText;
+  }
+}
+@media (max-width: 650px) {
+  .brand {
+    margin-block: 1rem 0.45rem;
+  }
+  .brand img {
+    width: 5rem;
+    height: 5rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(10rem, 1fr);
+    grid-template-areas: "logo" "copy" "art";
+    background: linear-gradient(to bottom, var(--cream) 75%, var(--forest) 75%);
+  }
+  .hero-copy {
+    padding: clamp(1.25rem, 4svh, 2.6rem) var(--gutter) clamp(1.15rem, 3.5svh, 2.5rem);
+  }
+  h1 {
+    font-size: clamp(3.4rem, 13.6vw, 5.1rem);
+  }
+  .eyebrow {
+    margin-bottom: 0.8rem;
+  }
+  .offer {
+    margin: 1rem 0 1.1rem;
+  }
+  .art {
+    min-height: 9rem;
+    margin: 0 calc(var(--gutter) + 0.3rem) clamp(1.3rem, 4svh, 2.5rem) var(--gutter);
+    box-shadow: 0.35rem 0.35rem 0 var(--shadow);
+  }
+}
+@media (max-height: 510px) and (min-width: 651px) {
+  .hero-copy {
+    padding-block: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(3.3rem, 6vw, 5.5rem);
+  }
+  .art {
+    min-height: 10rem;
+    margin-block: 1.5rem;
+  }
+}

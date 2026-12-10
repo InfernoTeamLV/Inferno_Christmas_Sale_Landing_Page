@@ -1,0 +1,8 @@
+dist/
+preview.html
+.local/
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
